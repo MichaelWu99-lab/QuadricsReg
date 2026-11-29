@@ -25,6 +25,8 @@
 
 ## 🌀 Overview
 
+> **Update (2026-11-29):** Fixed five analytical GTSAM `Pose3` right-perturbation Jacobians in `src/quadarics_transformation_estimation_utils.py` (commit `8da2015`) and re-verified all `demo.py` examples. See [CHANGELOG.md](CHANGELOG.md) for details.
+
 **QuadricsReg** is a systematic global registration framework that leverages concise quadric primitives to represent scenes and utilizes their semantic-geometric characteristics to establish correspondences for 6-DoF transformation estimation.
 
 In large-scale scenarios, three intrinsic characteristics of point clouds pose significant challenges: **massive amounts of data**, **structural diversity**, and **wide viewpoint variations**. QuadricsReg addresses all three by unifying common geometric primitives into compact, expressive, and discriminative semantic quadrics.
