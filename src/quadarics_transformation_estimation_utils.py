@@ -204,8 +204,8 @@ class Quadrics2QuadricsFactor(gtsam.CustomFactor):
                 if if_error_R == False:
                     H_pose[:9, :3] = np.zeros((9,3))
 
-                H_pose[9:12, :3] = (-self.tgt_rotation_decompsition.T @ R @ skew_symmetric(self.src_center)).T @ np.diag(self.tgt_It)
-                H_pose[9:12, 3:6] = (self.tgt_rotation_decompsition.T).T @ np.diag(self.tgt_It)
+                H_pose[9:12, :3] = np.diag(self.tgt_It) @ (-self.tgt_rotation_decompsition.T @ R @ skew_symmetric(self.src_center))
+                H_pose[9:12, 3:6] = np.diag(self.tgt_It) @ (self.tgt_rotation_decompsition.T @ R)
 
                 jacobians[0] = H_pose
                 
@@ -276,8 +276,8 @@ class Ground2GroundFactor(gtsam.CustomFactor):
                 if if_error_R == False:
                     H_pose[:9, :3] = np.zeros((9,3))
 
-                H_pose[9:12, :3] = (-self.tgt_rotation_decompsition.T @ R @ skew_symmetric(self.src_center)).T @ np.diag(self.tgt_It)
-                H_pose[9:12, 3:6] = (self.tgt_rotation_decompsition.T).T @ np.diag(self.tgt_It)
+                H_pose[9:12, :3] = np.diag(self.tgt_It) @ (-self.tgt_rotation_decompsition.T @ R @ skew_symmetric(self.src_center))
+                H_pose[9:12, 3:6] = np.diag(self.tgt_It) @ (self.tgt_rotation_decompsition.T @ R)
 
                 if if_error_R == False:
                     H_pose[:9, :3] = np.zeros((9,3))
@@ -650,7 +650,7 @@ class Points2LineFactor(gtsam.CustomFactor):
                 H_pose = np.zeros((3, 6))
 
                 H_pose[:3, :3] = -R@skew_symmetric(self.src_center)
-                H_pose[:3, 3:6] = np.eye(3)
+                H_pose[:3, 3:6] = R
                 H_pose = (np.eye(3) - self.tgt_line_direction@self.tgt_line_direction.T)@H_pose
 
                 jacobians[0] = H_pose
@@ -688,7 +688,7 @@ class Points2PlaneFactor(gtsam.CustomFactor):
                 H_pose = np.zeros((3, 6))
 
                 H_pose[:3, :3] = -R@skew_symmetric(self.src_center)
-                H_pose[:3, 3:6] = np.eye(3)
+                H_pose[:3, 3:6] = R
                 H_pose = self.tgt_plane_normal.T @ H_pose
 
                 jacobians[0] = H_pose
@@ -713,7 +713,7 @@ class Points2PointsFactor(gtsam.CustomFactor):
                 H_pose = np.zeros((3, 6))
 
                 H_pose[:3, :3] = -R@skew_symmetric(self.src_center)
-                H_pose[:3, 3:6] = np.eye(3)
+                H_pose[:3, 3:6] = R
 
                 jacobians[0] = H_pose
 
